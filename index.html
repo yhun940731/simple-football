@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111816" />
+    <meta
+      name="description"
+      content="리시버를 움직여 패스를 완성하는 60초 미식축구 미니게임"
+    />
+    <title>DESK DOWN — 몰래 한 판</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#game" aria-label="Desk Down 게임으로 이동">
+          <span class="brand-mark">D<span>D</span></span>
+          <span>
+            <strong>DESK DOWN</strong>
+            <small>QUICK BREAK FOOTBALL</small>
+          </span>
+        </a>
+        <div class="top-actions">
+          <span class="status"><i></i> BOSS MODE READY</span>
+          <button
+            id="soundButton"
+            class="icon-button"
+            type="button"
+            aria-label="사운드 끄기"
+            title="사운드 켜기/끄기"
+          >♪</button>
+          <button
+            id="helpButton"
+            class="icon-button"
+            type="button"
+            aria-label="도움말 열기"
+            title="도움말"
+          >?</button>
+        </div>
+      </header>
+
+      <section class="scoreboard" aria-label="게임 기록">
+        <div><span>SCORE</span><strong id="score">0000</strong></div>
+        <div><span>STREAK</span><strong id="streak">×0</strong></div>
+        <div><span>BEST</span><strong id="best">0000</strong></div>
+        <div class="clock"><span>BREAK TIME</span><strong id="clock">01:00</strong></div>
+      </section>
+
+      <section
+        id="game"
+        class="game-wrap"
+        tabindex="0"
+        role="application"
+        aria-label="Desk Down 미식축구 게임"
+        aria-describedby="gameInstructions"
+      >
+        <canvas id="gameCanvas" width="1200" height="675">
+          이 게임을 실행하려면 Canvas를 지원하는 브라우저가 필요합니다.
+        </canvas>
+
+        <div id="startPanel" class="overlay">
+          <p class="eyebrow">YOUR 60-SECOND HUDDLE</p>
+          <h1>빈틈을 보고,<br /><em>패스를 완성하세요.</em></h1>
+          <p>
+            리시버를 움직여 수비를 피하고 공을 잡으세요.<br />
+            연속 캐치로 더 큰 점수를 얻을 수 있습니다.
+          </p>
+          <button id="startButton" class="primary" type="button">
+            KICK OFF <span>SPACE</span>
+          </button>
+          <p class="microcopy">탭을 벗어나면 자동으로 일시정지됩니다.</p>
+        </div>
+
+        <div id="pausePanel" class="overlay compact hidden">
+          <p class="eyebrow">BOSS MODE</p>
+          <h2>작전 타임</h2>
+          <p>돌아오셨군요. 준비되면 다시 시작하세요.</p>
+          <button id="resumeButton" class="primary" type="button">
+            RESUME <span>SPACE</span>
+          </button>
+        </div>
+
+        <div id="endPanel" class="overlay compact hidden">
+          <p class="eyebrow">FINAL WHISTLE</p>
+          <h2 id="finalTitle">좋은 경기였어요!</h2>
+          <div class="final-score">
+            <span>FINAL SCORE</span><strong id="finalScore">0000</strong>
+          </div>
+          <p id="finalStats">0번의 패스를 완성했습니다.</p>
+          <button id="restartButton" class="primary" type="button">
+            PLAY AGAIN <span>SPACE</span>
+          </button>
+        </div>
+      </section>
+
+      <p id="gameStatus" class="sr-only" role="status" aria-live="polite"></p>
+
+      <footer id="gameInstructions" class="controls">
+        <div>
+          <kbd>↑</kbd><kbd>↓</kbd>
+          <span><strong>MOVE</strong> 리시버 이동 · W/S도 가능</span>
+        </div>
+        <div>
+          <kbd>SPACE</kbd>
+          <span><strong>THROW</strong> 패스 던지기</span>
+        </div>
+        <div>
+          <kbd>ESC</kbd>
+          <span><strong>PAUSE</strong> 일시정지 / 재개</span>
+        </div>
+        <p>완벽한 타이밍 <b>+50</b> · 연속 캐치 <b>점수 배수</b></p>
+      </footer>
+    </main>
+
+    <dialog id="helpDialog">
+      <button id="closeHelp" class="dialog-close" type="button" aria-label="도움말 닫기">×</button>
+      <p class="eyebrow">PLAYBOOK</p>
+      <h2>60초면 충분합니다.</h2>
+      <ol>
+        <li><b>↑ ↓</b><span>오른쪽 리시버를 위아래로 움직입니다.</span></li>
+        <li><b>SPACE</b><span>공이 없을 때 쿼터백이 패스합니다.</span></li>
+        <li><b>●</b><span>리시버 주변의 캐치 존에서 공을 만나세요.</span></li>
+      </ol>
+      <p>
+        수비수와 충돌하거나 공을 놓치면 연속 기록이 초기화됩니다.
+        창을 벗어나면 게임은 즉시 멈춥니다.
+      </p>
+    </dialog>
+
+    <script type="module" src="src/game.js"></script>
+  </body>
+</html>
